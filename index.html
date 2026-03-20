@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lau Comunica — Social Media & Marketing Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Montserrat:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --purple:     #6B21E8;
+      --purple-mid: #8B3CF7;
+      --purple-soft:#C4B5FD;
+      --orange:     #F97316;
+      --dark:       #6B21E8;
+      --dark-card:  #ffffff;
+      --dark-mid:   #5a1acc;
+      --white:      #ffffff;
+      --gray:       rgba(255,255,255,.78);
+      --text-card:  #1a1a2e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--purple); color: var(--white); }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: repeating-linear-gradient(-55deg, transparent, transparent 40px, rgba(255,255,255,.06) 40px, rgba(255,255,255,.06) 41px);
+      pointer-events: none; z-index: -1;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(90,26,204,.9); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 800; font-size: 1.5rem; letter-spacing: .02em; }
+    .nav-logo span { color: var(--orange); }
+    .btn-orange {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--orange); color: #fff;
+      padding: .65rem 1.5rem; border-radius: 4px;
+      font-size: .85rem; font-weight: 800; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      text-transform: uppercase; letter-spacing: .06em;
+    }
+    .btn-orange:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 rgba(0,0,0,.2); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 8rem 3rem 4rem; gap: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .glow { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+    .glow-1 { width: 500px; height: 500px; background: var(--purple); opacity: .2; top: -100px; right: -50px; }
+    .glow-2 { width: 280px; height: 280px; background: var(--orange); opacity: .12; bottom: 50px; left: 150px; }
+
+    .hero-text { position: relative; z-index: 1; }
+    .eyebrow-tag {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .72rem; font-weight: 800; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 1.5rem;
+    }
+    .eyebrow-tag::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6.5vw, 5.5rem);
+      line-height: 1.05; letter-spacing: -.01em;
+      font-style: italic; font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+    .h1-purple { color: rgba(255,255,255,.85); display: block; }
+    .h1-orange { color: var(--orange); display: block; font-style: italic; }
+    .hero-p { font-size: 1rem; color: rgba(255,255,255,.85); line-height: 1.8; max-width: 460px; margin-bottom: 2.5rem; }
+    .hero-p strong { color: var(--white); }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent; color: var(--white);
+      padding: 1rem 2rem; border-radius: 4px;
+      font-size: .95rem; font-weight: 700; text-decoration: none;
+      border: 2px solid rgba(255,255,255,.6);
+      transition: border-color .2s, background .2s;
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,.1); }
+    .btn-orange-lg {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--orange); color: #fff;
+      padding: 1rem 2.2rem; border-radius: 4px;
+      font-size: .95rem; font-weight: 800; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      text-transform: uppercase; letter-spacing: .06em;
+    }
+    .btn-orange-lg:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 rgba(0,0,0,.25); }
+
+    /* Hero card */
+    .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; }
+    .hero-card-wrap { position: relative; width: 340px; height: 420px; }
+    .hero-card-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--purple), #3B0E8C);
+      border-radius: 2rem 2rem 5rem 2rem; transform: rotate(3deg);
+    }
+    .hero-card {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #2D1060, #120828);
+      border-radius: 2rem 2rem 5rem 2rem;
+      border: 1px solid rgba(139,60,247,.3);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1rem; padding: 2rem;
+    }
+    .hero-avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-mid), var(--orange));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.2rem; border: 3px solid rgba(255,255,255,.2);
+    }
+    .hero-card h3 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.6rem; font-weight: 800; }
+    .hero-card p  { font-size: .8rem; color: var(--purple-soft); }
+    .hero-badge {
+      position: absolute; background: var(--dark-card);
+      border: 1px solid rgba(107,33,232,.35); border-radius: 1rem;
+      padding: .7rem 1.1rem; font-size: .73rem; font-weight: 700;
+      white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+      animation: fbadge 5s ease-in-out infinite;
+    }
+    .hb-a { top: 8%;  left: -35px;  color: var(--orange); border-color: rgba(249,115,22,.3); animation-delay:0s; }
+    .hb-b { bottom:18%; right:-25px; color: var(--purple-soft); animation-delay:2s; }
+    .hb-c { top: 44%; left: -45px;  color: #34D399; border-color: rgba(52,211,153,.3); animation-delay:1s; }
+    @keyframes fbadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+    /* STATS */
+    .stats-strip {
+      background: var(--purple); padding: 1.4rem 3rem;
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 1rem; position: relative; z-index: 1;
+    }
+    .stat-i { text-align: center; }
+    .stat-n { font-family:'Playfair Display',serif; font-size:2.2rem; line-height:1; color:var(--white); }
+    .stat-n em { color:var(--orange); font-style:normal; }
+    .stat-l { font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; opacity:.8; }
+
+    /* SECTIONS */
+    section { padding: 6rem 3rem; position: relative; z-index: 1; }
+    .sec-eyebrow {
+      font-size:.72rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--orange); margin-bottom:.8rem;
+      display:flex; align-items:center; gap:.6rem;
+    }
+    .sec-eyebrow::before { content:''; width:20px; height:2px; background:var(--orange); }
+    .sec-title {
+      font-family:'Playfair Display',serif;
+      font-style: italic; font-weight: 800;
+      font-size:clamp(2.4rem,5vw,3.8rem); letter-spacing:-.01em; line-height:1.05;
+      margin-bottom:.6rem;
+    }
+    .sec-sub { color: rgba(255,255,255,.8); font-size:.93rem; line-height:1.7; max-width:540px; margin-bottom:3rem; }
+
+    /* SOBRE */
+    #sobre { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .pillars { display:flex; flex-direction:column; gap:.9rem; }
+    .pillar {
+      display:flex; align-items:flex-start; gap:1rem;
+      padding:1.2rem 1.4rem; background:#ffffff;
+      border-radius:0; border-left:4px solid var(--purple);
+      border-bottom: 3px solid var(--purple);
+      transition:border-color .2s, transform .2s, box-shadow .2s;
+      color: var(--text-card);
+      box-shadow: 4px 4px 0 rgba(0,0,0,.15);
+    }
+    .pillar:hover { border-color:var(--orange); border-bottom-color: var(--orange); transform:translate(-2px,-2px); box-shadow: 6px 6px 0 rgba(0,0,0,.2); }
+    .p-icon { font-size:1.4rem; flex-shrink:0; }
+    .pillar h4 { font-weight:800; font-size:.93rem; margin-bottom:.2rem; color: #1a1a2e; }
+    .pillar p  { font-size:.8rem; color:#4B5563; line-height:1.5; }
+
+    /* SERVICIOS */
+    #servicios { background:var(--dark-mid); }
+    .serv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .serv-card {
+      background:#ffffff; border-radius:0; padding:2rem 1.8rem;
+      border:2px solid #1a1a2e;
+      transition:transform .2s, box-shadow .2s;
+      position:relative; overflow:hidden; color: var(--text-card);
+      box-shadow: 5px 5px 0 #1a1a2e;
+    }
+    .serv-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:4px;
+      background:linear-gradient(90deg,var(--purple),var(--orange));
+      transform:scaleX(0); transform-origin:left; transition:transform .3s;
+    }
+    .serv-card:hover { transform:translate(-2px,-2px); box-shadow: 7px 7px 0 #1a1a2e; }
+    .serv-card:hover::before { transform:scaleX(1); }
+    .s-num { font-family:'Montserrat',sans-serif; font-size:1rem; font-weight:800; color:#1a1a2e; line-height:1; margin-bottom:.7rem; letter-spacing:.05em; }
+    .serv-card h3 {
+      font-size:.8rem; font-weight:800; text-transform:uppercase;
+      letter-spacing:.08em; margin-bottom:.8rem; line-height:2;
+    }
+    .serv-card h3 span {
+      color:#fff;
+      background: var(--orange);
+      padding: .15rem .45rem;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .serv-card p { font-size:.8rem; color:#4B5563; line-height:1.7; font-weight:400; }
+    .serv-cta {
+      background:linear-gradient(135deg,var(--purple),#3B0E8C);
+      border:2px solid #1a1a2e; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; text-align:center; gap:1rem; color:#fff;
+      box-shadow: 5px 5px 0 #1a1a2e;
+    }
+    .serv-cta p { font-size:.88rem; color:rgba(255,255,255,.85); line-height:1.6; }
+
+    /* PROYECTOS */
+    .proj-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+    .proj-card {
+      background:#ffffff; border-radius:0; overflow:hidden;
+      border:2px solid #1a1a2e;
+      transition:transform .2s, box-shadow .2s; cursor:pointer;
+      box-shadow: 5px 5px 0 #1a1a2e;
+    }
+    .proj-card:hover { transform:translate(-2px,-2px); box-shadow: 7px 7px 0 #1a1a2e; }
+    .proj-card:hover .pci { transform:scale(1.05); }
+    .proj-card:hover .pco { opacity:1; }
+    .p-cover { aspect-ratio:16/9; position:relative; overflow:hidden; }
+    .pci { width:100%; height:100%; object-fit:cover; transition:transform .4s; display:block; }
+    .pco {
+      position:absolute; inset:0; background:rgba(107,33,232,.6);
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; transition:opacity .3s;
+    }
+    .pco span {
+      color:#fff; font-size:.78rem; font-weight:800; letter-spacing:.1em;
+      text-transform:uppercase; border:2px solid rgba(255,255,255,.9);
+      padding:.5rem 1.3rem; border-radius:0;
+    }
+    .p-body { padding:1.4rem; }
+    .p-tag { font-size:.63rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--orange); display:block; margin-bottom:.4rem; }
+    .p-body h3 { font-size:1.05rem; font-weight:800; margin-bottom:.4rem; color:#1a1a2e; }
+    .p-body p  { font-size:.8rem; color:#4B5563; line-height:1.6; }
+    .p-pills { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.8rem; }
+    .p-pill { font-size:.62rem; font-weight:700; background:rgba(107,33,232,.1); color:var(--purple); border:1px solid var(--purple); padding:.18rem .65rem; border-radius:0; }
+
+    /* PROCESO */
+    #proceso { background:var(--dark-mid); }
+    .pasos { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; position:relative; }
+    .pasos::before {
+      content:''; position:absolute; top:2.4rem; left:12.5%; right:12.5%;
+      height:2px; background:linear-gradient(90deg,var(--purple),var(--orange),var(--purple)); opacity:.5;
+    }
+    .paso {
+      background:#ffffff; border-radius:0; padding:1.8rem 1.4rem;
+      border:2px solid #1a1a2e; text-align:center;
+      transition:transform .2s, box-shadow .2s; color: var(--text-card);
+      box-shadow: 5px 5px 0 #1a1a2e;
+    }
+    .paso:hover { transform:translate(-2px,-2px); box-shadow: 7px 7px 0 #1a1a2e; }
+    .paso-n {
+      width:46px; height:46px; border-radius:0;
+      background:var(--orange);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Playfair Display',serif; font-style:italic; font-weight:800; font-size:1.1rem; color:#fff;
+      margin:0 auto .9rem;
+      border:2px solid #1a1a2e;
+    }
+    .paso h4 { font-weight:800; font-size:.93rem; margin-bottom:.35rem; letter-spacing:.02em; color:#1a1a2e; }
+    .paso p  { font-size:.78rem; color:#4B5563; line-height:1.5; }
+
+    /* CTA */
+    #cta {
+      background:linear-gradient(135deg,var(--purple) 0%,#3B0E8C 50%,#120828 100%);
+      padding:5rem 3rem; text-align:center; position:relative; overflow:hidden;
+    }
+    #cta::before {
+      content:''; position:absolute; inset:0;
+      background-image:repeating-linear-gradient(-55deg,transparent,transparent 40px,rgba(255,255,255,.025) 40px,rgba(255,255,255,.025) 41px);
+    }
+    .cta-h {
+      font-family:'Playfair Display',serif;
+      font-style: italic; font-weight: 800;
+      font-size:clamp(2.5rem,6vw,5rem); letter-spacing:-.01em; line-height:1.05;
+      margin-bottom:1rem; position:relative;
+    }
+    .cta-h span { color:var(--orange); font-style:italic; }
+    .cta-p { color:rgba(255,255,255,.7); font-size:1rem; max-width:480px; margin:0 auto 2.5rem; line-height:1.7; position:relative; }
+    .btn-ig {
+      display:inline-flex; align-items:center; gap:.8rem;
+      background:var(--orange); color:#fff;
+      padding:1.1rem 2.8rem; border-radius:999px;
+      font-size:1.05rem; font-weight:800; text-decoration:none;
+      transition:transform .2s, box-shadow .2s; position:relative;
+    }
+    .btn-ig:hover { transform:translateY(-2px); box-shadow: 4px 4px 0 rgba(0,0,0,.25); }
+
+    /* CONTACTO */
+    #contacto { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .c-links { display:flex; flex-direction:column; gap:.8rem; margin-top:1rem; }
+    .c-link {
+      display:flex; align-items:center; gap:1rem;
+      padding:1rem 1.4rem; background:#ffffff;
+      border-radius:0; text-decoration:none; color:#1a1a2e;
+      font-size:.88rem; font-weight:600;
+      border:2px solid #1a1a2e;
+      transition:transform .2s, box-shadow .2s;
+      box-shadow: 4px 4px 0 #1a1a2e;
+    }
+    .c-link:hover { transform:translate(-2px,-2px); box-shadow: 6px 6px 0 #1a1a2e; }
+    .c-icon {
+      width:38px; height:38px; border-radius:0;
+      background:rgba(107,33,232,.1);
+      display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0;
+    }
+    .c-right { display:flex; flex-direction:column; gap:1.2rem; }
+    .testimonial {
+      background:#ffffff; border-radius:0; padding:2rem;
+      border:2px solid #1a1a2e; position:relative;
+      box-shadow: 5px 5px 0 #1a1a2e;
+    }
+    .testimonial::before {
+      content:'"'; font-family:'Playfair Display',serif; font-size:5rem;
+      color:var(--purple); opacity:.2; position:absolute; top:.4rem; left:1.2rem; line-height:1;
+    }
+    .testimonial p { font-size:.85rem; color:#4B5563; line-height:1.7; font-style:italic; margin-top:1.2rem; }
+    .t-author { margin-top:.8rem; font-weight:800; font-size:.83rem; color:var(--orange); }
+    .c-ig-box {
+      background:#ffffff; border-radius:0; padding:2rem;
+      border:2px solid #1a1a2e; text-align:center;
+      box-shadow: 5px 5px 0 #1a1a2e;
+    }
+    .c-ig-box p { font-size:.83rem; color:#4B5563; margin-bottom:1.2rem; line-height:1.6; }
+
+    /* FOOTER */
+    footer {
+      background: #3B0E8C; text-align:center; padding:2rem;
+      font-size:.76rem; color:rgba(255,255,255,.6); letter-spacing:.04em;
+      border-top:1px solid rgba(255,255,255,.15);
+    }
+    footer a { color:var(--orange); text-decoration:none; }
+
+    /* MODAL */
+    .mbk {
+      position:fixed; inset:0; z-index:1000;
+      background:rgba(6,3,15,.92); backdrop-filter:blur(10px);
+      display:flex; align-items:center; justify-content:center; padding:2rem;
+      opacity:0; pointer-events:none; transition:opacity .3s;
+    }
+    .mbk.open { opacity:1; pointer-events:all; }
+    .mbox {
+      background:#ffffff; border-radius:2rem;
+      width:100%; max-width:820px; max-height:88vh; overflow-y:auto;
+      transform:translateY(28px) scale(.97); transition:transform .3s;
+      border:1px solid rgba(107,33,232,.2); position:relative;
+    }
+    .mbk.open .mbox { transform:translateY(0) scale(1); }
+    .mclose {
+      position:absolute; top:1.2rem; right:1.2rem;
+      width:36px; height:36px; background:rgba(107,33,232,.15);
+      color:var(--purple); border:none; border-radius:50%; font-size:.9rem;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:background .2s; z-index:10;
+    }
+    .mclose:hover { background:var(--orange); color:#fff; }
+    .mhead { padding:2rem 2rem 1rem; border-bottom:1px solid rgba(107,33,232,.15); }
+    .mhead h2 { font-family:'Playfair Display',serif; font-size:2rem; letter-spacing:.04em; color:#1a1a2e; }
+    .mhead p  { color:#4B5563; font-size:.86rem; margin-top:.5rem; line-height:1.7; }
+    .mbody { padding:1.5rem 2rem 2rem; }
+    .mpoints { list-style:none; display:flex; flex-direction:column; gap:.5rem; margin-bottom:1.4rem; }
+    .mpoints li { font-size:.83rem; color:#4B5563; line-height:1.6; padding-left:1.2rem; position:relative; }
+    .mpoints li::before { content:'▸'; position:absolute; left:0; color:var(--orange); }
+    .mpills { display:flex; flex-wrap:wrap; gap:.35rem; }
+    .mpill { font-size:.62rem; font-weight:700; background:rgba(107,33,232,.1); color:var(--purple); border:1px solid rgba(107,33,232,.25); padding:.2rem .65rem; border-radius:999px; }
+
+    /* REVEAL */
+    .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s, transform .7s; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      #hero { grid-template-columns:1fr; text-align:center; }
+      .hero-btns { justify-content:center; }
+      .hero-visual { display:none; }
+      #sobre { grid-template-columns:1fr; }
+      .serv-grid { grid-template-columns:1fr; }
+      .proj-grid { grid-template-columns:1fr; }
+      .pasos { grid-template-columns:1fr 1fr; }
+      .pasos::before { display:none; }
+      #contacto { grid-template-columns:1fr; }
+      .stats-strip { grid-template-columns:repeat(2,1fr); }
+      nav { padding:1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">LAU<span>.</span>COMUNICA</div>
+    <a href="https://www.instagram.com/lau.comunica/" target="_blank" class="btn-orange">📲 Escribime</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="hero-text">
+      <div class="eyebrow-tag">Social Media & Marketing Digital</div>
+      <h1 class="hero-h1">
+        Transformo
+        <span class="h1-purple">tu presencia</span>
+        <span class="h1-orange">en ventas.</span>
+      </h1>
+      <p class="hero-p">
+        Soy <strong>Laura Santillán</strong>, comunicadora especializada en
+        <strong>Social Media Management</strong> y análisis de datos.
+        Construyo marcas que conectan, generan confianza y convierten seguidores en clientes reales.
+      </p>
+      <div class="hero-btns">
+        <a href="https://www.instagram.com/lau.comunica/" target="_blank" class="btn-orange-lg">Quiero trabajar con vos >>>></a>
+        <a href="#servicios" class="btn-ghost">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-wrap">
+        <div class="hero-card-bg"></div>
+        <div class="hero-card">
+          <div class="hero-avatar">👩‍💻</div>
+          <h3>Laura Santillán</h3>
+          <p>@lau.comunica</p>
+        </div>
+        <div class="hero-badge hb-a">📈 +Alcance orgánico</div>
+        <div class="hero-badge hb-b">🎨 Identidad visual</div>
+        <div class="hero-badge hb-c">✅ Estrategia</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-i"><div class="stat-n">5<em>+</em></div><div class="stat-l">Servicios especializados</div></div>
+    <div class="stat-i"><div class="stat-n">100<em>%</em></div><div class="stat-l">Enfoque en resultados</div></div>
+    <div class="stat-i"><div class="stat-n">3<em>+</em></div><div class="stat-l">Marcas gestionadas</div></div>
+    <div class="stat-i"><div class="stat-n">0<em>→∞</em></div><div class="stat-l">Presencias desde cero</div></div>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="reveal">
+      <div class="sec-eyebrow">Sobre mí</div>
+      <h2 class="sec-title">CREATIVIDAD,<br>DATOS Y EMPATÍA</h2>
+      <p class="sec-sub">
+        Me llamo Laura Santillán, soy comunicadora con conocimientos en
+        <strong style="color:var(--white)">Social Media Management</strong> y
+        <strong style="color:var(--white)">análisis de datos</strong> aplicados al marketing digital.
+        Trabajé en gestión de redes, creación de estrategias, planificación de campañas,
+        análisis de performance y generación de reportes con insights accionables.
+      </p>
+      <a href="https://www.instagram.com/lau.comunica/" target="_blank" class="btn-orange-lg">Hablemos >>>></a>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><div class="p-icon">🎨</div><div><h4>Creatividad</h4><p>Para generar contenido auténtico que resuene con tu audiencia y refleje la esencia de tu marca.</p></div></div>
+      <div class="pillar"><div class="p-icon">📊</div><div><h4>Análisis de datos</h4><p>Para optimizar estrategias con métricas reales y medir el impacto de cada acción.</p></div></div>
+      <div class="pillar"><div class="p-icon">💜</div><div><h4>Empatía</h4><p>Para conectar con las audiencias desde lo humano y construir comunidades genuinas.</p></div></div>
+      <div class="pillar"><div class="p-icon">📍</div><div><h4>Córdoba, Argentina</h4><p>Trabajo remoto con marcas de todo el país y la región.</p></div></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto 3rem;">
+      <div class="sec-eyebrow" style="justify-content:center;">Servicios</div>
+      <h2 class="sec-title">¿EN QUÉ TE<br>PUEDO AYUDAR?</h2>
+    </div>
+    <div class="serv-grid reveal">
+      <div class="serv-card"><div class="s-num">01</div><h3><span>Gestión de Redes (CM)</span></h3><p>Construyo y gestiono tu presencia digital desde cero: perfil, estrategia, contenido y comunidad.</p></div>
+      <div class="serv-card"><div class="s-num">02</div><h3><span>Estrategia de Contenido (SMM)</span></h3><p>Defino objetivos SMART, buyer persona, propuesta de valor y pilares de contenido para tu marca.</p></div>
+      <div class="serv-card"><div class="s-num">03</div><h3><span>Redacción & Storytelling</span></h3><p>Copys estratégicos para ampliar alcance, posicionar el perfil y favorecer el descubrimiento orgánico.</p></div>
+      <div class="serv-card"><div class="s-num">04</div><h3><span>Identidad Visual & Branding</span></h3><p>Paleta, tipografía, estilo visual e isologotipo coherentes con la esencia de tu marca.</p></div>
+      <div class="serv-card"><div class="s-num">05</div><h3><span>Creación de Contenido</span></h3><p>Piezas gráficas y audiovisuales pensadas para cada plataforma, formato y objetivo.</p></div>
+      <div class="serv-card serv-cta"><p>¿Necesitás algo específico? Hablemos y armamos algo a medida.</p><a href="https://www.instagram.com/lau.comunica/" target="_blank" class="btn-orange-lg">Comencemos >>>></a></div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto 3rem;">
+      <div class="sec-eyebrow" style="justify-content:center;">Proyectos</div>
+      <h2 class="sec-title">CASOS<br>REALES</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal" onclick="openModal('m1')">
+        <div class="p-cover"><img class="pci" src="./assets/images/luna_inyeccion.png" alt="Luna Inyección" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0840,#3B0E8C)';this.style.display='none'"/><div class="pco"><span>Ver caso →</span></div></div>
+        <div class="p-body"><span class="p-tag">Gestión de Redes · CM</span><h3>Luna Inyección</h3><p>Taller automotor. Construcción de presencia en Instagram desde cero con identidad visual, estrategia y Meta Ads.</p><div class="p-pills"><span class="p-pill">Instagram</span><span class="p-pill">Meta Ads</span><span class="p-pill">Branding</span><span class="p-pill">Copy</span></div></div>
+      </div>
+      <div class="proj-card reveal" onclick="openModal('m2')">
+        <div class="p-cover"><img class="pci" src="./assets/images/estrategia_contenido.png" alt="Estrategia de contenido" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0840,#F97316)';this.style.display='none'"/><div class="pco"><span>Ver caso →</span></div></div>
+        <div class="p-body"><span class="p-tag">Estrategia de Contenido · SMM</span><h3>Estrategia & Pilares</h3><p>Investigación, objetivos SMART, buyer persona, propuesta de valor y pilares: Educar, Entretener, Motivar.</p><div class="p-pills"><span class="p-pill">SMART</span><span class="p-pill">Buyer Persona</span><span class="p-pill">Pilares</span></div></div>
+      </div>
+      <div class="proj-card reveal" onclick="openModal('m3')">
+        <div class="p-cover"><img class="pci" src="./assets/images/identidad_visual.png" alt="Identidad visual y branding" onerror="this.parentElement.style.background='linear-gradient(135deg,#0a0612,#6B21E8)';this.style.display='none'"/><div class="pco"><span>Ver caso →</span></div></div>
+        <div class="p-body"><span class="p-tag">Identidad Visual · Branding</span><h3>Branding & Diseño de Marca</h3><p>Identidad visual para Femina, Chulas, Mister Andrew y MLS en Redes. Isologotipos en CorelDRAW.</p><div class="p-pills"><span class="p-pill">CorelDRAW</span><span class="p-pill">Tipografía</span><span class="p-pill">Isologotipo</span></div></div>
+      </div>
+      <div class="proj-card reveal" onclick="openModal('m3')">
+        <div class="p-cover"><img class="pci" src="./assets/images/isologotipos.png" alt="Isologotipos" onerror="this.parentElement.style.background='linear-gradient(135deg,#0a0612,#6B21E8)';this.style.display='none'"/><div class="pco"><span>Ver caso →</span></div></div>
+        <div class="p-body"><span class="p-tag">Identidad Visual · Isologotipos</span><h3>Diseño de Isologotipos</h3><p>Femina, Chulas, Mister Andrew y MLS en Redes. Piezas legibles y versátiles en CorelDRAW.</p><div class="p-pills"><span class="p-pill">CorelDRAW</span><span class="p-pill">Isologotipo</span><span class="p-pill">Legibilidad</span></div></div>
+      </div>
+      <div class="proj-card reveal" onclick="openModal('m4')" style="grid-column:span 2;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;">
+          <div class="p-cover" style="aspect-ratio:unset;min-height:220px;"><img class="pci" src="./assets/images/redaccion.png" alt="Redacción estratégica" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0840,#34D399)';this.style.display='none'"/><div class="pco"><span>Ver caso →</span></div></div>
+          <div class="p-body" style="display:flex;flex-direction:column;justify-content:center;"><span class="p-tag">Redacción · Storytelling</span><h3>Redacción Estratégica</h3><p>Copys para @lunainyeccion y @lau.comunica orientados a alcance, posicionamiento y descubrimiento orgánico.</p><div class="p-pills"><span class="p-pill">Hashtags</span><span class="p-pill">SEO Social</span><span class="p-pill">Storytelling</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA TRABAJEMOS JUNTOS -->
+  <section id="cta">
+    <h2 class="cta-h">¿Trabajemos<br><span>juntos?</span></h2>
+    <p class="cta-p">Escribime por Instagram y hablamos de tu proyecto. Sin vueltas.</p>
+    <a href="https://www.instagram.com/lau.comunica/" target="_blank" class="btn-ig">📲 Escribime en Instagram</a>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="reveal">
+      <div class="sec-eyebrow">Contacto</div>
+      <h2 class="sec-title">¿TRABAJAMOS<br>JUNTOS?</h2>
+      <p class="sec-sub">Estoy disponible para nuevos proyectos. Escribime por cualquiera de estos medios.</p>
+      <div class="c-links">
+        <a href="https://www.instagram.com/lau.comunica/" target="_blank" class="c-link"><div class="c-icon">📸</div>@lau.comunica</a>
+        <a href="https://wa.me/5493513498448" target="_blank" class="c-link"><div class="c-icon">💬</div>+54 9 351 349 8448</a>
+        <a href="/cdn-cgi/l/email-protection#d4b8b5a1a6b5fab7bbb9b9a1babda0ade4e394b3b9b5bdb8fab7bbb9" class="c-link"><div class="c-icon">✉️</div><span class="__cf_email__" data-cfemail="ddb1bca8afbcf3beb2b0b0a8b3b4a9a4edea9dbab0bcb4b1f3beb2b0">[email&#160;protected]</span></a>
+        <div class="c-link" style="cursor:default;"><div class="c-icon">📍</div>Córdoba, Argentina</div>
+      </div>
+    </div>
+    <div class="c-right reveal">
+      <div class="testimonial">
+        <p>Laura transformó la presencia digital de nuestro taller. Pasamos de no tener Instagram a recibir consultas diarias. Su trabajo en identidad visual y contenido fue clave para humanizar nuestra marca técnica.</p>
+        <div class="t-author">— Luna Inyección</div>
+      </div>
+      <div class="c-ig-box">
+        <p>¿Querés ver más de mi trabajo y contenido del día a día?</p>
+        <a href="https://www.instagram.com/lau.comunica/" target="_blank" class="btn-orange-lg">Ver mi Instagram >>>></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Hecho con 💜 · <a href="https://www.instagram.com/lau.comunica/" target="_blank">@lau.comunica</a> · Córdoba, Argentina · 2026</footer>
+
+  <!-- MODALES -->
+  <div class="mbk" id="m1" onclick="cmo(event,'m1')"><div class="mbox"><button class="mclose" onclick="cm('m1')">✕</button><div class="mhead"><span class="p-tag">Gestión de Redes · CM · Meta Ads</span><h2>Luna Inyección</h2><p>Taller multiservicio automotor. Se desarrolló la identidad visual y estrategia de posicionamiento para construir la presencia digital en Instagram desde cero.</p></div><div class="mbody"><ul class="mpoints"><li>Crear y configurar la cuenta desde cero</li><li>Optimizar el perfil: keywords, biografía, contacto, enlaces a WhatsApp y rubro</li><li>Crear contenido estratégico para humanizar una marca técnica</li><li>Publicidad en Meta Ads para ampliar el alcance</li></ul><div class="mpills"><span class="mpill">Instagram</span><span class="mpill">Meta Ads</span><span class="mpill">Branding</span><span class="mpill">Copywriting</span><span class="mpill">Community Management</span></div></div></div></div>
+
+  <div class="mbk" id="m2" onclick="cmo(event,'m2')"><div class="mbox"><button class="mclose" onclick="cm('m2')">✕</button><div class="mhead"><span class="p-tag">Estrategia de Contenido · SMM</span><h2>Estrategia & Pilares de Contenido</h2><p>A través de una investigación profunda se desarrolló una estrategia de contenido completa.</p></div><div class="mbody"><ul class="mpoints"><li>Establecer los objetivos SMART del proyecto</li><li>Crear los buyer persona y la propuesta de valor</li><li>Definir los pilares: Educar, Entretener, Motivar</li><li>Sugerir los formatos más efectivos para impulsar la marca</li></ul><div class="mpills"><span class="mpill">SMART Goals</span><span class="mpill">Buyer Persona</span><span class="mpill">Pilares de contenido</span><span class="mpill">Estrategia digital</span></div></div></div></div>
+
+  <div class="mbk" id="m3" onclick="cmo(event,'m3')"><div class="mbox"><button class="mclose" onclick="cm('m3')">✕</button><div class="mhead"><span class="p-tag">Identidad Visual · Isologotipos</span><h2>Branding & Diseño de Marca</h2><p>Diseño de identidad visual coherente y versátil para distintas marcas, cuidando la legibilidad y la esencia de cada una.</p></div><div class="mbody"><ul class="mpoints"><li>Isologotipos para Femina, Chulas, Mister Andrew y MLS en Redes</li><li>Paleta de colores, tipografía y estilo visual por marca</li><li>Piezas desarrolladas en CorelDRAW</li><li>Identidades que funcionan como vitrina profesional</li></ul><div class="mpills"><span class="mpill">CorelDRAW</span><span class="mpill">Isologotipo</span><span class="mpill">Identidad Visual</span><span class="mpill">Branding</span></div></div></div></div>
+
+  <div class="mbk" id="m4" onclick="cmo(event,'m4')"><div class="mbox"><button class="mclose" onclick="cm('m4')">✕</button><div class="mhead"><span class="p-tag">Redacción · Copywriting · Storytelling</span><h2>Redacción Estratégica</h2><p>Todos los copys se redactan estratégicamente para maximizar alcance orgánico y posicionamiento.</p></div><div class="mbody"><ul class="mpoints"><li>Ampliar el alcance orgánico de cada publicación</li><li>Posicionar el perfil mediante palabras clave del sector</li><li>Favorecer el descubrimiento orgánico con hashtags estratégicos</li><li>Humanizar marcas técnicas como Luna Inyección</li><li>Educar y generar valor en cuentas como @lau.comunica</li></ul><div class="mpills"><span class="mpill">Hashtags</span><span class="mpill">SEO Social</span><span class="mpill">Storytelling</span><span class="mpill">Copywriting</span></div></div></div></div>
+
+  <script>
+    function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+    function cm(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+    function cmo(e,id){ if(e.target===document.getElementById(id)) cm(id); }
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.mbk.open').forEach(m=>{ m.classList.remove('open'); document.body.style.overflow=''; }); });
+    const obs = new IntersectionObserver((entries)=>{ entries.forEach((entry,i)=>{ if(entry.isIntersecting) setTimeout(()=>entry.target.classList.add('visible'),i*100); }); },{ threshold:0.1 });
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>
